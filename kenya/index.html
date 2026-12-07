@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Kenya — De la demolición al cierre de obra</title>
+<style>
+  :root{
+    --bg:#070b12; --panel:#0d1420; --line:#1c2a3d; --txt:#e6edf7; --muted:#8ea3bf;
+    --accent:#3fd0c9; --warn:#ff7a59; --ok:#7ee787; --demo:#ff5d6c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
+  header h1{font-size:18px;font-weight:600;letter-spacing:.5px}
+  header span{color:var(--muted);font-size:13px}
+  .banner{background:#2a1a10;color:#ffb898;font-size:12px;padding:8px 28px;border-bottom:1px solid #4a2c1a}
+  main{display:grid;grid-template-columns:1fr 380px;gap:0;min-height:calc(100vh - 110px)}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+
+  /* Escena */
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(ellipse at 50% 40%,#0f1b2c 0%,var(--bg) 70%)}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:40px 40px;opacity:.25;pointer-events:none}
+  svg#scene{width:100%;max-width:760px;height:auto;position:relative}
+  .layer{transition:opacity .9s ease, transform .9s ease;opacity:0}
+  .layer.on{opacity:1}
+  .layer.current{filter:drop-shadow(0 0 10px var(--accent))}
+  .demo-shape{fill:none;stroke:var(--demo);stroke-dasharray:6 6;stroke-width:2}
+  .demo-shape.on{animation:flick 1.6s infinite}
+  @keyframes flick{0%,100%{opacity:1}50%{opacity:.35}}
+  .hot{cursor:pointer}
+  .hot circle{fill:rgba(63,208,201,.15);stroke:var(--accent);stroke-width:2}
+  .hot.pulse circle{animation:ping 1.8s infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(2.4);opacity:0}}
+  .hot text{fill:var(--txt);font-size:13px;font-weight:600}
+  .leader{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+  .lbl{fill:var(--muted);font-size:12px;letter-spacing:.5px}
+
+  .timeline{width:100%;max-width:760px;margin-top:18px}
+  .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+  .bar div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .4s}
+  .steps{display:flex;justify-content:space-between;margin-top:10px;gap:6px}
+  .steps button{flex:1;background:none;border:1px solid var(--line);color:var(--muted);padding:8px 4px;border-radius:8px;
+    font-size:12px;cursor:pointer;transition:.2s}
+  .steps button.active{color:var(--bg);background:var(--accent);border-color:var(--accent);font-weight:600}
+  .steps button.done{color:var(--txt);border-color:#2b4a4a}
+
+  .controls{display:flex;gap:10px;margin-top:16px;align-items:center}
+  .controls button{background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+  .controls button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+  .controls button:hover{border-color:var(--accent)}
+
+  /* Panel lateral */
+  aside{background:var(--panel);border-left:1px solid var(--line);padding:26px 24px;overflow-y:auto}
+  .phase-no{font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+  .phase-title{font-size:26px;font-weight:700;margin:6px 0 10px;line-height:1.2}
+  .phase-desc{color:var(--muted);font-size:14px;line-height:1.6}
+  .facts{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .fact{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+  .fact b{display:block;font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:1px}
+  .fact span{font-size:15px;font-weight:600}
+  h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin:22px 0 10px}
+  ul.todo{list-style:none}
+  ul.todo li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:flex-start}
+  ul.todo li::before{content:"";width:12px;height:12px;border:2px solid var(--accent);border-radius:3px;margin-top:3px;flex-shrink:0}
+  ul.todo li.ok::before{background:var(--ok);border-color:var(--ok)}
+  .hotinfo{background:var(--bg);border:1px solid var(--accent);border-radius:10px;padding:12px;margin-top:16px;font-size:13px;color:var(--txt);min-height:60px}
+  .hotinfo small{color:var(--accent);display:block;margin-bottom:4px;font-weight:600}
+  footer{padding:14px 28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>PROYECTO KENYA</h1>
+    <span>Presentación interactiva · Demolición → Cierre de obra</span>
+  </div>
+  <span id="counter">Fase 1 de 7</span>
+</header>
+<div class="banner">Contenido de ejemplo: reemplazar fechas, áreas, avances y pendientes con los datos reales del proyecto.</div>
+
+<main>
+  <section class="stage">
+    <div class="grid-bg"></div>
+
+    <svg id="scene" viewBox="0 0 760 460" role="img" aria-label="Corte isométrico del proyecto Kenya por fases">
+      <!-- Terreno -->
+      <line x1="40" y1="400" x2="720" y2="400" stroke="#2a3b55" stroke-width="2"/>
+      <g class="lbl"><text x="46" y="458">NIVEL DE TERRENO ±0.00</text></g>
+
+      <!-- Demolición (muros viejos a trazos) -->
+      <g id="L-demo">
+        <rect class="demo-shape" x="120" y="150" width="14" height="250"/>
+        <rect class="demo-shape" x="300" y="130" width="14" height="270"/>
+        <rect class="demo-shape" x="520" y="140" width="14" height="260"/>
+        <rect class="demo-shape" x="630" y="200" width="14" height="200"/>
+        <path class="demo-shape" d="M330 130 L420 90 L470 110"/>
+        <path class="demo-shape" d="M120 150 L230 105 L300 130"/>
+        <line class="demo-shape" x1="200" y1="310" x2="260" y2="350"/>
+        <line class="demo-shape" x1="560" y1="330" x2="610" y2="380"/>
+      </g>
+
+      <!-- Cimentación -->
+      <g id="L-cim" class="layer">
+        <rect x="100" y="400" width="620" height="22" fill="#24405f" stroke="#3fd0c9" stroke-width="1.5"/>
+        <rect x="150" y="422" width="40" height="18" fill="#1b3149"/>
+        <rect x="350" y="422" width="40" height="18" fill="#1b3149"/>
+        <rect x="560" y="422" width="40" height="18" fill="#1b3149"/>
+      </g>
+
+      <!-- Estructura -->
+      <g id="L-est" class="layer">
+        <g fill="#8fb4d9" stroke="#cfe3f7" stroke-width="1">
+          <rect x="130" y="180" width="12" height="220"/>
+          <rect x="330" y="180" width="12" height="220"/>
+          <rect x="545" y="180" width="12" height="220"/>
+          <rect x="660" y="180" width="12" height="220"/>
+          <rect x="130" y="172" width="542" height="10"/>
+          <rect x="130" y="260" width="542" height="8"/>
+          <rect x="130" y="332" width="542" height="8"/>
+        </g>
+      </g>
+
+      <!-- Muros / albañilería -->
+      <g id="L-muros" class="layer">
+        <rect x="142" y="190" width="188" height="70" fill="#c9785c" opacity=".85"/>
+        <rect x="342" y="190" width="203" height="70" fill="#c9785c" opacity=".85"/>
+        <rect x="142" y="268" width="188" height="64" fill="#c9785c" opacity=".85"/>
+        <rect x="342" y="268" width="203" height="64" fill="#c9785c" opacity=".85"/>
+        <rect x="557" y="190" width="103" height="142" fill="#c9785c" opacity=".85"/>
+        <rect x="142" y="340" width="518" height="58" fill="#c9785c" opacity=".6"/>
+      </g>
+
+      <!-- Instalaciones -->
+      <g id="L-inst" class="layer">
+        <path d="M150 300 H620" stroke="#ffd166" stroke-width="3" fill="none" stroke-dasharray="10 5"/>
+        <path d="M200 290 V360 H560" stroke="#4cc9f0" stroke-width="3" fill="none"/>
+        <path d="M600 200 V250 H380" stroke="#ef476f" stroke-width="2.5" fill="none"/>
+        <circle cx="240" cy="300" r="5" fill="#ffd166"/>
+        <circle cx="470" cy="360" r="5" fill="#4cc9f0"/>
+      </g>
+
+      <!-- Acabados -->
+      <g id="L-acab" class="layer">
+        <rect x="142" y="176" width="518" height="6" fill="#7ee787" opacity=".0"/>
+        <rect x="130" y="140" width="542" height="34" fill="#3b5b4a" stroke="#7ee787" stroke-width="1.5"/>
+        <rect x="142" y="190" width="518" height="208" fill="none" stroke="#7ee787" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+        <rect x="142" y="366" width="518" height="32" fill="#8b6f47" opacity=".85"/>
+      </g>
+
+      <!-- Entrega / pendientes -->
+      <g id="L-entrega" class="layer">
+        <rect x="110" y="128" width="560" height="6" fill="#7ee787"/>
+        <text x="380" y="112" text-anchor="middle" fill="#7ee787" font-size="13" font-weight="700" letter-spacing="2">OBRA TERMINADA</text>
+      </g>
+
+      <!-- Hotspots -->
+      <g id="hotspots"></g>
+    </svg>
+
+    <div class="timeline">
+      <div class="bar"><div id="progress"></div></div>
+      <div class="steps" id="steps"></div>
+    </div>
+
+    <div class="controls">
+      <button id="prev">← Anterior</button>
+      <button id="play" class="primary">▶ Reproducir</button>
+      <button id="next">Siguiente →</button>
+    </div>
+  </section>
+
+  <aside>
+    <div class="phase-no" id="p-no"></div>
+    <div class="phase-title" id="p-title"></div>
+    <div class="phase-desc" id="p-desc"></div>
+    <div class="facts" id="p-facts"></div>
+    <h3>Trabajos de la fase</h3>
+    <ul class="todo" id="p-todo"></ul>
+    <div class="hotinfo" id="hotinfo"><small>Detalle</small>Toca un punto cian en el modelo para ver el detalle técnico.</div>
+  </aside>
+</main>
+
+<footer>
+  <span>Design Center Veracruz · Arquitectura y construcción</span>
+  <a href="https://www.designcenterver.com/" target="_blank" rel="noopener">designcenterver.com</a>
+</footer>
+
+<script>
+const PHASES = [
+  {
+    t:"Demolición", layers:[], demo:true,
+    desc:"Retiro controlado de muros, acabados y elementos existentes. Se separan materiales reutilizables y se protege la colindancia.",
+    facts:[["Duración","3 semanas"],["Avance","100%"]],
+    todo:["Desmontaje de acabados y plafones","Demolición de muros no estructurales","Retiro y clasificación de escombro","Revisión de elementos a conservar"],
+    hots:[{x:380,y:250,t:"Muros demolidos",d:"Muros de block retirados hasta nivel de cimentación existente. Escombro retirado en 4 viajes."}]
+  },
+  {
+    t:"Excavación y cimentación", layers:["cim"], demo:false,
+    desc:"Trazo, excavación y colado de la cimentación. Se verifican niveles y compactación del terreno antes de colar.",
+    facts:[["Duración","4 semanas"],["Avance","100%"]],
+    todo:["Trazo y nivelación","Excavación a profundidad de proyecto","Plantilla y armado de zapatas","Colado y curado de cimentación"],
+    hots:[{x:330,y:412,t:"Zapatas y contratrabes",d:"Concreto f'c = 250 kg/cm². Prueba de compactación del 95 % Proctor."}]
+  },
+  {
+    t:"Estructura", layers:["cim","est"], demo:false,
+    desc:"Levantamiento de columnas, trabes y losas. Es la etapa que define la seguridad y la geometría final del proyecto.",
+    facts:[["Duración","5 semanas"],["Avance","85%"]],
+    todo:["Columnas planta baja (completas)","Trabes de planta alta","Losa de azotea en proceso","Revisión estructural de juntas"],
+    hots:[{x:336,y:250,t:"Columna C-3",d:"Sección 30×30 cm con 8 varillas #5. Revisión de plomo pendiente en el nivel 2."}]
+  },
+  {
+    t:"Albañilería y muros", layers:["cim","est","muros"], demo:false,
+    desc:"Levantamiento de muros, castillos y cadenas. Se cuidan plomos, niveles y vanos para las instalaciones.",
+    facts:[["Duración","4 semanas"],["Avance","70%"]],
+    todo:["Muros planta baja","Muros planta alta (en curso)","Castillos y cadenas","Colocación de dinteles"],
+    hots:[{x:250,y:225,t:"Muro divisorio",d:"Block de 15 cm con junta de 1 cm. Plomo verificado cada 2 hiladas."}]
+  },
+  {
+    t:"Instalaciones", layers:["cim","est","muros","inst"], demo:false,
+    desc:"Instalación hidráulica, sanitaria, eléctrica y de gas. Se realizan pruebas de presión antes de cerrar muros.",
+    facts:[["Duración","3 semanas"],["Avance","40%"]],
+    todo:["Tubería hidráulica con prueba de presión","Línea sanitaria y registros","Ductos eléctricos y tablero","Gas LP (pendiente de visto bueno)"],
+    hots:[{x:470,y:388,t:"Línea sanitaria",d:"Tubería PVC de 4\" a pendiente del 2 %. Prueba de hermeticidad pendiente."}]
+  },
+  {
+    t:"Acabados", layers:["cim","est","muros","inst","acab"], demo:false,
+    desc:"Aplanados, pisos, muebles fijos, pintura, herrería y cancelería. Se define la calidad visible del proyecto.",
+    facts:[["Duración","6 semanas"],["Avance","15%"]],
+    todo:["Aplanado interior y exterior","Colocación de pisos","Pintura en 2 manos","Cancelería y herrería"],
+    hots:[{x:600,y:280,t:"Aplanado y pintura",d:"Acabado fino con mortero de cal. Muestra aprobada por el cliente."}]
+  },
+  {
+    t:"Entrega y pendientes", layers:["cim","est","muros","inst","acab","entrega"], demo:false,
+    desc:"Limpieza final, pruebas de funcionamiento, entrega de planos as-built y cierre administrativo de la obra.",
+    facts:[["Duración","2 semanas"],["Avance","0%"]],
+    todo:["Limpieza general de obra","Pruebas de funcionamiento","Planos as-built y manuales","Acta de entrega y finiquito"],
+    hots:[{x:380,y:140,t:"Entrega",d:"Recorrido final con el cliente y lista de detalles menores antes del cierre."}]
+  }
+];
+
+let idx=0, timer=null;
+const steps=document.getElementById('steps');
+const hotG=document.getElementById('hotspots');
+const info=document.getElementById('hotinfo');
+
+PHASES.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.textContent=(i+1);
+  b.title=p.t;
+  b.onclick=()=>go(i);
+  steps.appendChild(b);
+});
+
+function renderScene(i){
+  const p=PHASES[i];
+  document.querySelectorAll('.layer').forEach(el=>{el.classList.remove('on','current')});
+  const ids=p.layers;
+  ids.forEach(id=>{
+    const el=document.getElementById('L-'+id);
+    el.classList.add('on');
+  });
+  if(ids.length){document.getElementById('L-'+ids[ids.length-1]).classList.add('current');}
+  document.querySelectorAll('.demo-shape').forEach(el=>el.classList.toggle('on',p.demo));
+  document.querySelectorAll('.demo-shape').forEach(el=>el.style.opacity = p.demo?1:0.25);
+
+  hotG.innerHTML='';
+  p.hots.forEach(h=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','hot pulse');
+    g.innerHTML=`<line class="leader" x1="${h.x}" y1="${h.y}" x2="${h.x+70}" y2="${h.y-60}"/>
+      <circle cx="${h.x}" cy="${h.y}" r="10"/><circle cx="${h.x}" cy="${h.y}" r="3" fill="#3fd0c9"/>
+      <text x="${h.x+74}" y="${h.y-56}">${h.t}</text>`;
+    g.onclick=()=>{info.innerHTML=`<small>${h.t}</small>${h.d}`;};
+    hotG.appendChild(g);
+  });
+}
+
+function renderPanel(i){
+  const p=PHASES[i];
+  document.getElementById('p-no').textContent=`Fase ${i+1} de ${PHASES.length}`;
+  document.getElementById('p-title').textContent=p.t;
+  document.getElementById('p-desc').textContent=p.desc;
+  document.getElementById('p-facts').innerHTML=p.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  document.getElementById('p-todo').innerHTML=p.todo.map((t,k)=>`<li class="${(i===PHASES.length-1)?'':(k<Math.round(parseInt(p.facts[1][1])/100*p.todo.length)?'ok':'')}">${t}</li>`).join('');
+  info.innerHTML=`<small>Detalle</small>Toca un punto cian en el modelo para ver el detalle técnico.`;
+  document.getElementById('counter').textContent=`Fase ${i+1} de ${PHASES.length}`;
+  document.getElementById('progress').style.width=((i+1)/PHASES.length*100)+'%';
+  [...steps.children].forEach((b,k)=>{
+    b.className=(k===i?'active':(k<i?'done':''));
+  });
+}
+
+function go(i){
+  idx=(i+PHASES.length)%PHASES.length;
+  renderScene(idx); renderPanel(idx);
+}
+
+document.getElementById('next').onclick=()=>go(idx+1);
+document.getElementById('prev').onclick=()=>go(idx-1);
+
+const playBtn=document.getElementById('play');
+function setPlay(on){
+  if(on){
+    playBtn.textContent='❚❚ Pausar';
+    timer=setInterval(()=>{
+      if(idx===PHASES.length-1){setPlay(false);return;}
+      go(idx+1);
+    },5000);
+  }else{
+    playBtn.textContent='▶ Reproducir';
+    clearInterval(timer); timer=null;
+  }
+}
+playBtn.onclick=()=>setPlay(!timer);
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(idx+1);
+  if(e.key==='ArrowLeft')go(idx-1);
+  if(e.key===' '){e.preventDefault();setPlay(!timer);}
+});
+
+go(0);
+</script>
+</body>
+</html>
