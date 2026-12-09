@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proyecto Kenya Miranda — Presentación 3D</title>
+<title>Proyecto Kenya — Presentación 3D</title>
 <style>
   :root{
     --bg:#070b12; --panel:#0d1420; --line:#1c2a3d; --txt:#e6edf7; --muted:#8ea3bf;
@@ -30,39 +30,55 @@
   /* Volúmenes */
   .box{position:absolute;transform-style:preserve-3d;
     transition:translate 1s cubic-bezier(.2,.8,.2,1),opacity .9s ease,rotate 1.2s ease;
-    transition-delay:calc(var(--i,0) * 70ms)}
-  .box .f{position:absolute;display:block;background:var(--c);border:1px solid rgba(0,0,0,.25)}
+    transition-delay:calc(var(--i,0) * 60ms)}
+  .box .f{position:absolute;display:block;background:var(--c);border:1px solid rgba(0,0,0,.2);transition:opacity .9s ease}
   .box .fr{filter:none}
   .box .bk{filter:brightness(.55)}
   .box .lf,.box .rt{filter:brightness(.72)}
   .box .tp{filter:brightness(1.22)}
   .box .bt{filter:brightness(.45)}
-  .box .f{transition:opacity .9s ease}
-  .xray .slab .f{opacity:.22}
-  .xray .rib .f{opacity:.45}
   .box[data-s=on]{translate:0 0 0;opacity:1;rotate:none}
   .box[data-s=off]{translate:0 -170px 0;opacity:0}
   .box[data-s=fall]{translate:0 430px 0;opacity:0;rotate:x 45deg;transition-delay:calc(var(--i,0) * 110ms)}
 
+  /* Materiales */
   .wall{--c:#33476a}
   .bano{--c:#2a8f8a}
   .ex{--c:#8a3a4a}
   .slab{--c:#8fb4d9}
   .rib{--c:#d7e8f8}
+  .boved{--c:#c9d7e6}
   .elec{--c:#ffd166}
   .elec .f{animation:glow 2.2s ease-in-out infinite}
   .pipe{--c:#7ee787}
+  .pipe2{--c:#4cc9f0}
   .stair{--c:#3b6b52}
+  .door{--c:#14202e}
   .tank{--c:#4cc9f0}
+  .concrete{--c:#6b7887}
   .ground{--c:#1d3149}
+  .glass{--c:#9fd8ff}
+  .glass .f{opacity:.35}
+  .wood{--c:#8b6f47}
+  .tile{--c:#8fe0da}
+  .grout{--c:#2a4a52}
+  .fix{--c:#eaf1f8}
+  .outlet{--c:#f2f5f9}
+  .panel{--c:#c9d3df}
+  .unit{--c:#e8eef6}
+  .rail{--c:#5d7290}
   .mark{--c:#ff9f5a}
   .mark .f{animation:glow 1.4s ease-in-out infinite}
   @keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.8)}}
 
   .dot{--c:#3fd0c9;cursor:pointer}
   .dot .f{animation:pulse 1.6s ease-in-out infinite}
-  .dot .f{opacity:.95}
   @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* Modo rayos X: losa y bovedilla translúcidas para ver el interior */
+  .xray .slab .f{opacity:.22}
+  .xray .rib .f{opacity:.45}
+  .xray .boved .f{opacity:.25}
 
   .finish{position:absolute;left:50%;top:14px;transform:translateX(-50%);color:var(--ok);font-weight:700;letter-spacing:3px;font-size:13px;
     opacity:0;transition:opacity 1s}
@@ -106,12 +122,12 @@
 
 <header>
   <div>
-    <h1>PROYECTO KENYA MIRANDA · 3D</h1>
+    <h1>PROYECTO KENYA · 3D</h1>
     <span>Losa, baño, instalación eléctrica y azotea · Av. 20 de Noviembre, Boca del Río, Ver.</span>
   </div>
   <span id="counter">Fase 1 de 7</span>
 </header>
-<div class="banner">Fuente: resumen del proyecto (actualizado 3 dic 2026) y carpeta KENYA MIRANDA en Drive. Montos en pesos, sin IVA. Las cotizaciones “en revisión” usan precios estimados de mercado.</div>
+<div class="banner">Fuente: resumen del proyecto (actualizado 3 dic 2026) y carpeta del proyecto Kenya en Drive. Montos en pesos, sin IVA. Las cotizaciones “en revisión” usan precios estimados de mercado.</div>
 
 <main>
   <section class="stage" id="stage">
@@ -148,7 +164,7 @@
 </main>
 
 <footer>
-  <span>Design Center Veracruz · Arq. Daniel Valverde O.</span>
+  <span>Design Center Veracruz</span>
   <a href="https://www.designcenterver.com/" target="_blank" rel="noopener">designcenterver.com</a>
 </footer>
 
@@ -216,12 +232,13 @@ const bld=document.getElementById('bld');
 const world=document.getElementById('world');
 const stage=document.getElementById('stage');
 
-// Caja: x0..x1, y0..y1 (y0 = arriba), z0..z1. kind = clase de color.
+// Caja: x0..x1, y0..y1 (y0 = arriba), z0..z1. kind = clase de material. g = grupo de aparición.
 function B(g,kind,x0,x1,y0,y1,z0,z1,i=0){
   const w=x1-x0,h=y1-y0,d=z1-z0;
   const el=document.createElement('div');
   el.className='box '+kind;
-  el.dataset.g=g; el.dataset.s=(g==='base'||g==='ground')?'on':'off';
+  el.dataset.g=g;
+  el.dataset.s=(g==='base'||g==='ground')?'on':'off';
   el.style.cssText=`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;transform:translateZ(${z0+d/2}px);--i:${i}`;
   el.innerHTML=
     `<i class="f fr" style="width:${w}px;height:${h}px;transform:translateZ(${d/2}px)"></i>`+
@@ -234,46 +251,128 @@ function B(g,kind,x0,x1,y0,y1,z0,z1,i=0){
   return el;
 }
 
-// Edificio existente (siempre visible)
+/* --- Muros exteriores con ventanas --- */
+// Lateral izquierdo (sólido)
 B('base','wall', 0,14,-150,0, 0,200);
-B('base','wall', 446,460,-150,0, 0,200);
-B('base','wall', 0,460,-150,0, 186,200);
-B('base','wall', 150,164,-150,0, 0,200);
-B('base','wall', 300,314,-150,0, 120,200);
-B('base','ground', -40,500,0,6, -20,220);
+// Lateral derecho con ventana (z 60..120, y -110..-50)
+B('base','wall', 446,460,-150,0, 0,60);
+B('base','wall', 446,460,-150,0, 120,200);
+B('base','wall', 446,460,-150,-110, 60,120);
+B('base','wall', 446,460,-50,0, 60,120);
+B('base','glass',452,456,-110,-50, 62,118);
+B('base','wood', 444,462,-112,-108, 58,122);   // marco superior
+B('base','concrete',444,466,-52,-46, 56,124);  // alféizar
 
-// Losa existente (a demoler) y muro del eje 7 — 4 fragmentos para caída escalonada
+// Muro trasero con tres ventanas
+const bwin=[[60,120],[180,240],[340,400]];
+let bx=0;
+bwin.forEach(([a,b])=>{
+  B('base','wall', bx,a,-150,0, 186,200);
+  B('base','wall', a,b,-150,-110, 186,200);
+  B('base','wall', a,b,-50,0, 186,200);
+  B('base','glass', a+3,b-3,-110,-50, 190,195);
+  B('base','concrete', a-4,b+4,-52,-46, 186,206);  // alféizar
+  B('base','wood', a-2,b+2,-112,-108, 186,190);    // marco superior
+  bx=b;
+});
+B('base','wall', bx,460,-150,0, 186,200);
+
+// Partición A (x 150..164) con vano de puerta en z 60..96
+B('base','wall',150,164,-150,0, 0,60);
+B('base','wall',150,164,-150,0, 96,200);
+B('base','wall',150,164,-150,-124, 60,96);
+B('base','wood',148,166,-124,0, 58,60);
+B('base','wood',148,166,-124,0, 96,98);
+B('base','wood',148,166,-126,-124, 58,98);
+
+// Partición B (x 300..314) z 120..200 (la parte z 0..120 es demolible)
+B('base','wall',300,314,-150,0, 120,200);
+
+// Castillos en esquinas del muro trasero
+[[24,38],[278,292],[430,444]].forEach(([a,b],k)=>B('base','concrete',a,b,-150,0,186,200,k));
+
+// Zapatas y cimentación
+[[30,70],[140,170],[290,330],[400,440]].forEach(([a,b],k)=>{
+  B('base','concrete',a,b,6,30,30,44,k);
+  B('base','concrete',a,b,6,30,160,174,k);
+});
+
+/* --- Demolición (pieza a pieza para la caída) --- */
 [[0,115],[115,230],[230,345],[345,460]].forEach(([a,b],k)=>B('exLosa','ex',a,b,-150,-140,0,200,k));
 [[0,60],[60,120]].forEach(([a,b],k)=>B('exMuros','ex',300,314,-150,0,a,b,k));
 
-// Losa nueva con viguetas y balcones
+/* --- Losa nueva: viguetas, bovedilla, balcones y barandal --- */
 B('newLosa','slab',0,460,-150,-140,0,200);
 for(let k=0;k<15;k++) B('newLosa','rib',10+k*30,16+k*30,-140,-128,0,200,k);
-B('newLosa','slab',-30,0,-150,-140,40,160);
-B('newLosa','slab',460,490,-150,-140,40,160);
+for(let k=0;k<14;k++) B('newLosa','boved',16+k*30,40+k*30,-138,-128,0,200,k);
+// Balcón izquierdo y derecho
+B('newLosa','slab',-30,0,-150,-140,40,160,0);
+B('newLosa','slab',460,490,-150,-140,40,160,0);
+// Barandales (posts y pasamanos)
+[[-30,-26],[486,490]].forEach(([a,b],k)=>{
+  B('newLosa','rail',a,b,-170,-166,40,160,k);
+  B('newLosa','rail',a,b,-166,-150,40,44,k);
+  B('newLosa','rail',a,b,-166,-150,156,160,k);
+  B('newLosa','rail',a,b,-166,-150,98,102,k);
+});
 
-// Baño nuevo entre ejes 4 y 5
-B('bano','bano',330,336,-100,0,40,120);
-B('bano','bano',414,420,-100,0,40,120);
-B('bano','bano',330,420,-100,0,40,46);
-B('bano','bano',330,420,-100,0,114,120);
+/* --- Baño nuevo entre ejes 4 y 5 --- */
+B('bano','bano',330,336,-100,0,40,120,0);   // lateral izq.
+B('bano','bano',414,420,-100,0,40,120,0);   // lateral der.
+B('bano','bano',330,420,-100,0,40,46,0);    // fondo
+B('bano','bano',330,350,-100,0,114,120,0);  // frente, tramo izq.
+B('bano','bano',372,420,-100,0,114,120,0);  // frente, tramo der.
+B('bano','bano',350,372,-100,-78,114,120,0);// dintel de la puerta
+B('bano','wood',348,352,-78,0,112,122,0);   // jamba izq.
+B('bano','wood',370,374,-78,0,112,122,0);   // jamba der.
+B('bano','door',352,370,-76,-2,117,119,0);  // hoja de la puerta
+// Castillos del baño
+[[330,342,40,52],[408,420,40,52],[330,342,108,120],[408,420,108,120]].forEach(([a,b,c,d],k)=>B('bano','concrete',a,b,-100,0,c,d,k));
+// Piso de loseta y juntas
+B('bano','tile',330,420,-2,0,40,120,0);
+for(let x=345;x<420;x+=15) B('bano','grout',x,x+1,-2.6,-2,40,120,1);
+for(let z=55;z<120;z+=15) B('bano','grout',330,420,-2.6,-2,z,z+1,2);
+// Muebles: WC, lavabo y regadera
+B('bano','fix',340,356,-30,-16,60,76,0);    // taza WC
+B('bano','fix',340,356,-46,-30,60,66,1);    // tanque WC
+B('bano','fix',380,404,-60,-50,44,62,2);    // lavabo
+B('bano','fix',388,396,-50,-2,48,56,2);     // pedestal lavabo
+B('bano','fix',410,416,-72,-66,42,60,3);    // regadera
+B('bano','pipe2',412,414,-66,-2,42,44,3);   // tubo de regadera
 
-// Ductería eléctrica
+/* --- Instalación eléctrica (ductería y accesorios) --- */
 for(let k=0;k<5;k++) B('elec','elec',80+k*90,88+k*90,-128,-120,98,106,k);
-B('elec','elec',20,440,-128,-124,100,104,0);
-B('elec','elec',230,234,-124,-60,100,104,1);
-B('elec','elec',400,404,-124,-110,100,104,2);
+B('elec','elec',20,440,-128,-124,100,104,0);   // poliducto principal
+B('elec','elec',230,234,-124,-60,100,104,1);   // bajada al baño
+B('elec','elec',400,404,-124,-110,100,104,2);  // bajada a la regadera
+// Contactos en muros
+B('elec','outlet',164,167,-40,-30,20,28,0);
+B('elec','outlet',164,167,-40,-30,140,148,1);
+B('elec','outlet',14,17,-40,-30,20,28,2);
+B('elec','outlet',14,17,-40,-30,140,148,3);
+// Centro de carga y conduit
+B('elec','panel',14,18,-96,-60,150,172,0);
+B('elec','elec',14,18,-124,-96,150,152,1);
+// Minisplit en balcón derecho
+B('elec','unit',466,486,-168,-146,70,100,0);
+B('elec','pipe2',446,466,-140,-136,85,88,1);
 
-// Azotea: cubo de escalera, pretil, tinaco y bajante
-B('azotea','stair',380,440,-190,-150,10,60,0);
-B('azotea','wall',0,460,-164,-150,0,6,0);
-B('azotea','wall',0,460,-164,-150,194,200,1);
-B('azotea','wall',0,6,-164,-150,0,200,2);
-B('azotea','wall',454,460,-164,-150,0,200,3);
-B('azotea','tank',40,80,-190,-150,40,80,0);
-B('azotea','pipe',-12,-6,-150,0,10,16,0);
+/* --- Azotea: cubo de escalera, pretil, tinaco y bajante --- */
+B('azotea','stair',380,440,-190,-150,10,60,0);   // cubo de escalera
+B('azotea','door',396,420,-176,-150,8,10,1);     // puerta de acceso
+B('azotea','slab',378,442,-194,-190,8,62,2);     // losa del cubo
+B('azotea','wall',0,460,-164,-150,0,6,0);        // pretil frente
+B('azotea','wall',0,460,-164,-150,194,200,1);    // pretil fondo
+B('azotea','wall',0,6,-164,-150,0,200,2);        // pretil izq.
+B('azotea','wall',454,460,-164,-150,0,200,3);    // pretil der.
+B('azotea','concrete',34,86,-158,-150,34,86,0);  // base de muretes del tinaco
+B('azotea','tank',40,80,-186,-158,40,80,1);      // tinaco 1,100 L
+B('azotea','tank',42,78,-190,-186,42,78,2);      // tapa del tinaco
+B('azotea','pipe',-12,-6,-150,0,10,16,0);        // bajante
+B('azotea','pipe',-12,-6,-150,-146,10,26,1);     // codo en azotea
+[-100,-50].forEach((y,k)=>B('azotea','pipe',-13,-5,y-4,y,9,17,2+k)); // uniones de la bajante
 
-// Marcadores de pendientes
+/* --- Marcadores de pendientes --- */
 [[100,-178,100],[300,-178,100],[420,-178,30]].forEach(([x,y,z],k)=>B('final','mark',x-6,x+6,y-6,y+6,z-6,z+6,k));
 
 /* ---------- Estados y animación ---------- */
