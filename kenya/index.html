@@ -25,7 +25,7 @@
     background-size:40px 40px;opacity:.22;pointer-events:none;transform:perspective(600px) rotateX(62deg) scale(2.2);transform-origin:50% 100%}
   .view{position:relative;width:100%;max-width:760px;height:470px;perspective:1100px;perspective-origin:50% 40%}
   .world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-  .bld{position:absolute;left:-230px;top:95px;width:460px;height:0;transform-style:preserve-3d;transform:translateZ(-100px)}
+  .bld{position:absolute;left:-140px;top:50px;width:280px;height:0;transform-style:preserve-3d;transform:translateZ(-221px)}
 
   /* Volúmenes */
   .box{position:absolute;transform-style:preserve-3d;
@@ -47,6 +47,7 @@
   .ex{--c:#8a3a4a}
   .slab{--c:#8fb4d9}
   .rib{--c:#d7e8f8}
+  .trabe{--c:#3d5f80}
   .boved{--c:#c9d7e6}
   .elec{--c:#ffd166}
   .elec .f{animation:glow 2.2s ease-in-out infinite}
@@ -57,8 +58,6 @@
   .tank{--c:#4cc9f0}
   .concrete{--c:#6b7887}
   .ground{--c:#1d3149}
-  .glass{--c:#9fd8ff}
-  .glass .f{opacity:.35}
   .wood{--c:#8b6f47}
   .tile{--c:#8fe0da}
   .grout{--c:#2a4a52}
@@ -66,7 +65,6 @@
   .outlet{--c:#f2f5f9}
   .panel{--c:#c9d3df}
   .unit{--c:#e8eef6}
-  .rail{--c:#5d7290}
   .mark{--c:#ff9f5a}
   .mark .f{animation:glow 1.4s ease-in-out infinite}
   @keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.8)}}
@@ -127,7 +125,7 @@
   </div>
   <span id="counter">Fase 1 de 7</span>
 </header>
-<div class="banner">Fuente: resumen del proyecto (actualizado 3 dic 2026) y carpeta del proyecto Kenya en Drive. Montos en pesos, sin IVA. Las cotizaciones “en revisión” usan precios estimados de mercado.</div>
+<div class="banner">Muros, losa, viguetas, trabe, escalera existente y pretil: según planos LOSA-01 y DEM-01. Baño, ductería, cubo de escalera y tinaco: ubicación esquemática (faltan planos ELEC-01 y FONT-01 en formato editable). Montos sin IVA.</div>
 
 <main>
   <section class="stage" id="stage">
@@ -170,52 +168,52 @@
 
 <script>
 /* ---------- Datos de fases ----------
-   Coordenadas del modelo (px): x 0..460 (ancho), z 0..200 (fondo), y -190..0 (0 = nivel de piso, negativo = arriba).
-   on: grupos que aparecen · fall: grupos que se caen (demolición) */
+   Coordenadas en metros según plano LOSA-01 (x: 0..7.00, y: 0..11.04). Altura de entrepiso 2.53 m.
+   hots: xm / ym en planta, hm = altura sobre piso. on: grupos que aparecen · fall: grupos que se caen */
 const PHASES = [
   {
-    t:"Demolición de la losa existente", on:["exMuros"], fall:["exLosa"], cam:[-30,-28],
-    desc:"Corte y retiro de la losa actual de 77 m² (7.00 × 11.04 m). Los balcones se conservan y la losa nueva los cubre.",
-    facts:[["Área","77 m²"],["Estado","Aprobada por la clienta"],["Escombro","3 viajes (incluidos)"],["Conservar","Balcones"]],
-    todo:["Corte de concreto con disco (4 discos)","Protección con costales y lonas","Tres viajes de escombro incluidos en la cotización","Apuntalamiento con polines y puntales (por definir si se rentan)"],
-    hots:[{x:-15,y:-145,z:100,t:"Balcones conservados",d:"Los balcones se conservan y su área entra en los 77 m² de la losa nueva."}]
+    t:"Demolición de la losa existente", on:["exMuros","exEsc"], fall:["exLosa","exEsc"], cam:[-30,-28],
+    desc:"Corte y retiro de la losa maciza de 12 cm, de 7.00 × 11.04 m (77 m²), y de la escalera existente de 12 escalones con rampa.",
+    facts:[["Área","77 m²"],["Estado","Aprobada por la clienta"],["Escombro","3 viajes (incluidos)"],["Volumen","≈13 m³ con abundamiento"]],
+    todo:["Corte de losa maciza e=12 cm con disco (4 discos)","Demolición de escalera existente (12 escalones)","Protección de muros e instalaciones colindantes","Tres viajes de escombro en camión de 7 m³"],
+    hots:[{xm:3.5,hm:2.6,ym:5.5,t:"Losa maciza 12 cm",d:"Losa existente de 7.00 × 11.04 m. Se corta el acero de refuerzo y el escombro se carga a camión de volteo."}]
   },
   {
-    t:"Demolición de muros y puertas", on:[], fall:["exMuros"], cam:[-24,14],
-    desc:"Retiro de muros y puertas según el plano DEM-02. Dos puertas se desinstalan y el vano del eje 7 se tapa con block.",
+    t:"Demolición de muros y puertas", on:["exEsc"], fall:["exMuros"], cam:[-24,14],
+    desc:"Intervención de muros y puertas según DEM-02. Los muros del plano LOSA-01 se conservan; solo se retiran los tramos indicados en obra.",
     facts:[["Puertas","2 desinstaladas"],["Vano eje 7","≈1.00 m, tapar con block"],["Eje 5","Solo se quita la puerta"],["Confirmar","Medidas en obra"]],
     todo:["Desinstalar las 2 puertas (DEM-02)","Tapar con block el vano del eje 7","Retirar únicamente la puerta del eje 5","Confirmar en obra las medidas reales de muros"],
-    hots:[{x:307,y:-70,z:60,t:"Vano del eje 7",d:"Ancho aproximado de 1.00 m. Se tapa con block; medida a confirmar en obra."}]
+    hots:[{xm:3.72,hm:1.2,ym:1.6,t:"Muro a intervenir",d:"Tramo de muro por confirmar en obra según DEM-02. Vano del eje 7 ≈1.00 m, se tapa con block."}]
   },
   {
     t:"Losa nueva: vigueta y bovedilla", on:["newLosa"], fall:[], cam:[-34,30],
-    desc:"Sistema de vigueta y bovedilla de 20 cm (PREMEX), solo en el interior, con concreto f'c = 250 bombeado.",
-    facts:[["Viguetas","32 piezas"],["Concreto","6 m³ f'c=250"],["Bovedilla","≈75 m²"],["Material (costo DOCA)","$26,619.00"]],
-    todo:["Despiece de vigueta y bovedilla por pieza para PREMEX (pendiente)","Colado con bomba (Pre-Concreto, folio CT-02599-2026-1)","Revisión estructural de apoyos sobre balcones (hoy apuntalados)","Revisión de volados y capa de compresión"],
-    hots:[{x:-15,y:-145,z:130,t:"Apoyos en balcones",d:"Los apoyos de borde sobre los balcones están apuntalados. Requiere revisión estructural antes del colado."}]
+    desc:"Sistema de vigueta y bovedilla de 20 cm (PREMEX), solo en el interior, con trabe en el eje C. Viguetas cada 70 cm.",
+    facts:[["Viguetas","16 líneas cada 70 cm"],["Concreto","6 m³ f'c=250"],["Bovedilla","≈75 m²"],["Material (costo DOCA)","$26,619.00"]],
+    todo:["Despiece de vigueta y bovedilla por pieza para PREMEX (pendiente)","Colado con bomba (Pre-Concreto, folio CT-02599-2026-1)","Revisión estructural de apoyos sobre balcones (hoy apuntalados)","Trabe eje C: apoyo y definición (por definir)"],
+    hots:[{xm:3.73,hm:2.4,ym:5.0,t:"Trabe eje C",d:"Trabe de 0.20 m de ancho en el eje C. Apoyo de viguetas por definir según revisión estructural."}]
   },
   {
     t:"Baño nuevo en obra gris", on:["newLosa","bano"], fall:[], cam:[-20,-18],
-    desc:"Baño nuevo de 3.05 × 1.10 m entre ejes 4 y 5, con muros de block, castillos y fontanería.",
+    desc:"Baño nuevo de 3.05 × 1.10 m entre ejes 4 y 5, con muros de block y fontanería. Ubicación esquemática.",
     facts:[["Muros de block","11.76 m²"],["Block","155 piezas"],["Cotización","$25,221.17"],["Vicios ocultos","$1,765.48 (7 %)"]],
     todo:["Muros de block 12×20×40 cm (147 + 5 % de merma)","Castillos y cadena (≈0.3 m³ de concreto)","Fontanería: alimentación Ø1\", salidas Ø½\", drenaje PVC 4\" y 2\"","Resanes y acabados (pendiente de cotizar)"],
-    hots:[{x:375,y:-50,z:80,t:"Baño nuevo",d:"Entre ejes 4 y 5. Cotización en revisión con precios estimados de mercado. No incluye acabados."}]
+    hots:[{xm:5.3,hm:1.0,ym:1.5,t:"Baño nuevo",d:"Entre ejes 4 y 5, 3.05 × 1.10 m. Cotización en revisión con precios estimados de mercado. No incluye acabados."}]
   },
   {
     t:"Instalación eléctrica (ductería)", on:["newLosa","bano","elec"], fall:[], cam:[-38,22],
     desc:"Solo ductería: poliducto en la losa antes del colado, ranuras y chalupas en muros, y centro de carga. No incluye cableado ni mecanismos.",
     facts:[["Salidas en losa","32"],["Poliducto ¾\"","130 m"],["Cotización","$14,352.00"],["Vicios ocultos","$1,004.64 (7 %)"]],
     todo:["Poliducto y cajas octagonales antes del colado (32 salidas)","Ranuras, chalupas y resanes (9 salidas en muro + 3 mini split)","Centro de carga con conduit de 1\"","Cableado, mecanismos y luminarias: pendiente de cotizar"],
-    hots:[{x:230,y:-124,z:102,t:"Ductería en losa",d:"Poliducto naranja ¾\" con cajas octagonales. Debe quedar protegido y fijado al acero antes del colado."}]
+    hots:[{xm:2.0,hm:2.3,ym:1.4,t:"Ductería en losa",d:"Poliducto naranja ¾\" con cajas octagonales. Debe quedar protegido y fijado al acero antes del colado."}]
   },
   {
     t:"Azotea: escalera, pretil y tinaco", on:["newLosa","bano","elec","azotea"], fall:[], cam:[-26,38],
-    desc:"Escalera de concreto armado con rampa y puerta, cubo de escalera, pretil, bajante pluvial y base para tinaco de 1,100 L. Cotización en revisión.",
-    facts:[["Cotización","$73,795.80"],["Vicios ocultos","$5,165.71 (7 %)"],["Escalera","$24,700.00"],["Bajante","2 % de pendiente"]],
+    desc:"Pretil de tres hiladas alrededor de toda la losa (36.08 m), cubo de escalera nuevo, bajante pluvial y base para tinaco de 1,100 L. Cotización en revisión.",
+    facts:[["Cotización","$73,795.80"],["Vicios ocultos","$5,165.71 (7 %)"],["Pretil","36.08 m perímetro"],["Bajante","2 % de pendiente"]],
     todo:["Escalera de concreto, rampa y puerta de acceso (después del colado)","Cubo de escalera: aplanado e impermeabilización","Pretil de 3 hiladas de tabique con aplanado","Bajante PVC 4\" hacia vertedero; descarga a nivel de piso","Base para tinaco de 1,100 L"],
     hots:[
-      {x:410,y:-190,z:35,t:"Escalera y cubo",d:"Cubo de escalera con aplanado en todas sus caras. Escalera y pretil requieren revisión estructural."},
-      {x:60,y:-190,z:60,t:"Tinaco 1,100 L",d:"Base de muretes de block y plataforma sobre la losa nueva."}
+      {xm:5.9,hm:3.2,ym:9.2,t:"Cubo de escalera",d:"Cubo de escalera con aplanado en todas sus caras. Ubicación por confirmar; escalera y pretil requieren revisión estructural."},
+      {xm:1.0,hm:3.2,ym:9.5,t:"Tinaco 1,100 L",d:"Base de muretes de block y plataforma sobre la losa nueva. Ubicación por confirmar."}
     ]
   },
   {
@@ -223,16 +221,18 @@ const PHASES = [
     desc:"Lo que falta para cerrar la obra: precios reales, cotizaciones complementarias, revisión estructural y trámites.",
     facts:[["Total cotizado","$311,111.36"],["Por cotizar","8 conceptos"],["Precios","Confirmar unitarios"],["Revisión","Estructural"]],
     todo:["Confirmar precios reales (mano de obra y material) de baño, eléctrica y escalera","Cotizar: cableado, mecanismos y luminarias","Cotizar: extractor y mini split, falso plafón","Cotizar: aplanados, acabados, puertas, ventanas y muebles de baño","Cotizar: trámites","Confirmar si el cubo de escalera y las pendientes ($17,017) van en esta cotización"],
-    hots:[{x:230,y:-200,z:100,t:"Cierre de obra",d:"Total cotizado sin IVA: $311,111.36 (losa aprobada $197,742.39 + baño $25,221.17 + eléctrica $14,352.00 + azotea $73,795.80). Vicios ocultos no incluidos."}]
+    hots:[{xm:3.5,hm:3.4,ym:5.5,t:"Cierre de obra",d:"Total cotizado sin IVA: $311,111.36 (losa aprobada $197,742.39 + baño $25,221.17 + eléctrica $14,352.00 + azotea $73,795.80). Vicios ocultos no incluidos."}]
   }
 ];
 
-/* ---------- Construcción 3D ---------- */
+/* ---------- Construcción 3D ----------
+   Escala: 40 px por metro. Origen de planta en la esquina (0,0) de LOSA-01. */
+const S=40;
 const bld=document.getElementById('bld');
 const world=document.getElementById('world');
 const stage=document.getElementById('stage');
 
-// Caja: x0..x1, y0..y1 (y0 = arriba), z0..z1. kind = clase de material. g = grupo de aparición.
+// Caja base en píxeles: x0..x1, y0 (arriba) .. y1 (abajo), z0..z1
 function B(g,kind,x0,x1,y0,y1,z0,z1,i=0){
   const w=x1-x0,h=y1-y0,d=z1-z0;
   const el=document.createElement('div');
@@ -251,132 +251,95 @@ function B(g,kind,x0,x1,y0,y1,z0,z1,i=0){
   return el;
 }
 
-/* --- Muros exteriores con ventanas --- */
-// Lateral izquierdo (sólido)
-B('base','wall', 0,14,-150,0, 0,200);
-// Lateral derecho con ventana (z 60..120, y -110..-50)
-B('base','wall', 446,460,-150,0, 0,60);
-B('base','wall', 446,460,-150,0, 120,200);
-B('base','wall', 446,460,-150,-110, 60,120);
-B('base','wall', 446,460,-50,0, 60,120);
-B('base','glass',452,456,-110,-50, 62,118);
-B('base','wood', 444,462,-112,-108, 58,122);   // marco superior
-B('base','concrete',444,466,-52,-46, 56,124);  // alféizar
+// Caja en metros: x0..x1 (ancho), h0..h1 (altura sobre piso), z0..z1 (fondo = y del plano)
+function BM(g,kind,x0,x1,h0,h1,z0,z1,i=0){
+  return B(g,kind,x0*S,x1*S,-h1*S,-h0*S,z0*S,z1*S,i);
+}
 
-// Muro trasero con tres ventanas
-const bwin=[[60,120],[180,240],[340,400]];
-let bx=0;
-bwin.forEach(([a,b])=>{
-  B('base','wall', bx,a,-150,0, 186,200);
-  B('base','wall', a,b,-150,-110, 186,200);
-  B('base','wall', a,b,-50,0, 186,200);
-  B('base','glass', a+3,b-3,-110,-50, 190,195);
-  B('base','concrete', a-4,b+4,-52,-46, 186,206);  // alféizar
-  B('base','wood', a-2,b+2,-112,-108, 186,190);    // marco superior
-  bx=b;
-});
-B('base','wall', bx,460,-150,0, 186,200);
+const H=2.53;   // altura de entrepiso (muros)
 
-// Partición A (x 150..164) con vano de puerta en z 60..96
-B('base','wall',150,164,-150,0, 0,60);
-B('base','wall',150,164,-150,0, 96,200);
-B('base','wall',150,164,-150,-124, 60,96);
-B('base','wood',148,166,-124,0, 58,60);
-B('base','wood',148,166,-124,0, 96,98);
-B('base','wood',148,166,-126,-124, 58,98);
+/* --- Muros existentes (LOSA-01, hoja MUROS) --- */
+BM('base','wall',0,0.15,0,H,0,11.04);          // lateral izq.
+BM('base','wall',0,3.09,0,H,10.89,11.04);      // fondo, tramo izq.
+BM('base','wall',6.85,7.0,0,H,0,9.59);         // lateral der.
+BM('base','wall',3.03,3.18,0,H,6.96,9.89);
+BM('base','wall',0.94,3.18,0,H,6.96,7.11);
+BM('base','wall',3.18,5.07,0,H,9.36,9.51);
+BM('base','wall',3.65,6.85,0,H,5.87,6.02);
+BM('base','wall',3.65,7.0,0,H,4.62,4.77);
+BM('exMuros','ex',3.65,3.8,0,H,3.18,5.18);     // muro a intervenir (DEM-02)
+BM('base','wall',3.65,3.8,0,H,0.89,2.42);
+BM('base','wall',0.94,2.13,0,H,1.87,2.02);
+BM('base','wall',5.88,6.85,0,H,0.79,0.94);
 
-// Partición B (x 300..314) z 120..200 (la parte z 0..120 es demolible)
-B('base','wall',300,314,-150,0, 120,200);
+/* --- Losa existente maciza 12 cm (a demoler) en 4 piezas --- */
+[[0,1.75],[1.75,3.5],[3.5,5.25],[5.25,7.0]].forEach(([a,b],k)=>BM('exLosa','ex',a,b,H,H+0.12,0,11.04,k));
 
-// Castillos en esquinas del muro trasero
-[[24,38],[278,292],[430,444]].forEach(([a,b],k)=>B('base','concrete',a,b,-150,0,186,200,k));
+/* --- Escalera existente: 12 escalones con rampa (vano 0.15..1.10 × 4.03..7.11) --- */
+const runStep=(7.11-4.03)/12, riseStep=H/12;
+for(let n=0;n<12;n++){
+  BM('exEsc','ex',0.15,1.1,0,riseStep*(n+1),4.03+n*runStep,4.03+(n+1)*runStep,n);
+}
 
-// Zapatas y cimentación
-[[30,70],[140,170],[290,330],[400,440]].forEach(([a,b],k)=>{
-  B('base','concrete',a,b,6,30,30,44,k);
-  B('base','concrete',a,b,6,30,160,174,k);
-});
+/* --- Losa nueva: viguetas (cada 0.70 m, paralelas a x), bovedilla y trabe --- */
+const HOLE=(y)=>y>=4.03 && y<=7.11;   // vano de escalera
+for(let k=0;k<16;k++){
+  const y0=0.315+0.7*k, y1=y0+0.07;
+  const xl=HOLE(y0+0.035)?1.1:0.075;
+  BM('newLosa','rib',xl,3.805,H,H+0.2,y0,y1,k);
+  BM('newLosa','rib',3.655,6.925,H,H+0.2,y0,y1,k);
+}
+for(let j=0;j<15;j++){
+  const y0=0.385+0.7*j, y1=1.015+0.7*j;
+  const xl=HOLE((y0+y1)/2)?1.1:0.2;
+  BM('newLosa','boved',xl,3.63,H,H+0.2,y0,y1,j);
+  BM('newLosa','boved',3.83,6.8,H,H+0.2,y0,y1,j);
+}
+// Bordes de losa (franjas de 0.315 m)
+BM('newLosa','slab',0,7,H,H+0.2,0,0.315,0);
+BM('newLosa','slab',0,7,H,H+0.2,10.815,11.04,1);
+// Trabe eje C
+BM('newLosa','trabe',3.63,3.83,H-0.3,H+0.2,0,11.04,0);
 
-/* --- Demolición (pieza a pieza para la caída) --- */
-[[0,115],[115,230],[230,345],[345,460]].forEach(([a,b],k)=>B('exLosa','ex',a,b,-150,-140,0,200,k));
-[[0,60],[60,120]].forEach(([a,b],k)=>B('exMuros','ex',300,314,-150,0,a,b,k));
+/* --- Pretil de tres hiladas (perímetro 36.08 m) --- */
+const PR=H+0.2, PT=PR+0.45;
+BM('azotea','wall',0,7,PR,PT,0,0.15,0);
+BM('azotea','wall',0,7,PR,PT,10.89,11.04,1);
+BM('azotea','wall',0,0.15,PR,PT,0,11.04,2);
+BM('azotea','wall',6.85,7.0,PR,PT,0,11.04,3);
 
-/* --- Losa nueva: viguetas, bovedilla, balcones y barandal --- */
-B('newLosa','slab',0,460,-150,-140,0,200);
-for(let k=0;k<15;k++) B('newLosa','rib',10+k*30,16+k*30,-140,-128,0,200,k);
-for(let k=0;k<14;k++) B('newLosa','boved',16+k*30,40+k*30,-138,-128,0,200,k);
-// Balcón izquierdo y derecho
-B('newLosa','slab',-30,0,-150,-140,40,160,0);
-B('newLosa','slab',460,490,-150,-140,40,160,0);
-// Barandales (posts y pasamanos)
-[[-30,-26],[486,490]].forEach(([a,b],k)=>{
-  B('newLosa','rail',a,b,-170,-166,40,160,k);
-  B('newLosa','rail',a,b,-166,-150,40,44,k);
-  B('newLosa','rail',a,b,-166,-150,156,160,k);
-  B('newLosa','rail',a,b,-166,-150,98,102,k);
-});
+/* --- Baño nuevo (3.05 × 1.10 m, entre ejes 4 y 5) — ubicación esquemática --- */
+BM('bano','bano',3.8,5.88,0,2.2,0.79,0.94,0);   // muro inferior nuevo
+BM('bano','bano',3.8,6.85,0,2.2,2.04,2.19,1);   // muro superior nuevo
+BM('bano','tile',3.8,6.85,0,0.02,0.94,2.04,0);  // loseta
+for(let x=4.4;x<6.85;x+=0.6) BM('bano','grout',x,x+0.02,0.02,0.025,0.94,2.04,1);
+for(let z=1.2;z<2.04;z+=0.4) BM('bano','grout',3.8,6.85,0.02,0.025,z,z+0.02,2);
+BM('bano','fix',6.2,6.6,0,0.4,1.45,1.85,0);     // taza WC
+BM('bano','fix',6.2,6.6,0.4,0.8,1.85,1.97,1);   // tanque WC
+BM('bano','fix',4.3,4.8,0.8,0.9,1.5,1.8,2);     // lavabo
+BM('bano','fix',4.45,4.65,0,0.8,1.55,1.75,2);   // pedestal
+BM('bano','fix',3.9,4.1,2.0,2.1,1.95,2.05,3);   // regadera
+BM('bano','pipe2',3.95,4.05,0,2.0,1.95,2.05,3); // tubo de regadera
 
-/* --- Baño nuevo entre ejes 4 y 5 --- */
-B('bano','bano',330,336,-100,0,40,120,0);   // lateral izq.
-B('bano','bano',414,420,-100,0,40,120,0);   // lateral der.
-B('bano','bano',330,420,-100,0,40,46,0);    // fondo
-B('bano','bano',330,350,-100,0,114,120,0);  // frente, tramo izq.
-B('bano','bano',372,420,-100,0,114,120,0);  // frente, tramo der.
-B('bano','bano',350,372,-100,-78,114,120,0);// dintel de la puerta
-B('bano','wood',348,352,-78,0,112,122,0);   // jamba izq.
-B('bano','wood',370,374,-78,0,112,122,0);   // jamba der.
-B('bano','door',352,370,-76,-2,117,119,0);  // hoja de la puerta
-// Castillos del baño
-[[330,342,40,52],[408,420,40,52],[330,342,108,120],[408,420,108,120]].forEach(([a,b,c,d],k)=>B('bano','concrete',a,b,-100,0,c,d,k));
-// Piso de loseta y juntas
-B('bano','tile',330,420,-2,0,40,120,0);
-for(let x=345;x<420;x+=15) B('bano','grout',x,x+1,-2.6,-2,40,120,1);
-for(let z=55;z<120;z+=15) B('bano','grout',330,420,-2.6,-2,z,z+1,2);
-// Muebles: WC, lavabo y regadera
-B('bano','fix',340,356,-30,-16,60,76,0);    // taza WC
-B('bano','fix',340,356,-46,-30,60,66,1);    // tanque WC
-B('bano','fix',380,404,-60,-50,44,62,2);    // lavabo
-B('bano','fix',388,396,-50,-2,48,56,2);     // pedestal lavabo
-B('bano','fix',410,416,-72,-66,42,60,3);    // regadera
-B('bano','pipe2',412,414,-66,-2,42,44,3);   // tubo de regadera
+/* --- Instalación eléctrica (ductería) — trazo esquemático --- */
+BM('elec','elec',0.2,6.8,2.3,2.36,1.38,1.42,0);   // poliducto principal bajo la losa
+BM('elec','elec',4.98,5.02,0.9,2.3,1.38,1.42,1);  // bajada al baño
+[[0.15,0.19,2.0,2.3],[6.81,6.85,4.0,4.3],[3.8,3.84,3.8,4.1],[3.61,3.65,1.5,1.8]].forEach(([x0,x1,z0,z1],k)=>
+  BM('elec','outlet',x0,x1,0.9,1.0,z0,z1,k));      // contactos en muros
+BM('elec','panel',0.15,0.2,1.2,1.8,8.0,8.5,0);     // centro de carga
+BM('elec','unit',4.0,4.7,2.0,2.4,8.0,8.3,0);       // minisplit
 
-/* --- Instalación eléctrica (ductería y accesorios) --- */
-for(let k=0;k<5;k++) B('elec','elec',80+k*90,88+k*90,-128,-120,98,106,k);
-B('elec','elec',20,440,-128,-124,100,104,0);   // poliducto principal
-B('elec','elec',230,234,-124,-60,100,104,1);   // bajada al baño
-B('elec','elec',400,404,-124,-110,100,104,2);  // bajada a la regadera
-// Contactos en muros
-B('elec','outlet',164,167,-40,-30,20,28,0);
-B('elec','outlet',164,167,-40,-30,140,148,1);
-B('elec','outlet',14,17,-40,-30,20,28,2);
-B('elec','outlet',14,17,-40,-30,140,148,3);
-// Centro de carga y conduit
-B('elec','panel',14,18,-96,-60,150,172,0);
-B('elec','elec',14,18,-124,-96,150,152,1);
-// Minisplit en balcón derecho
-B('elec','unit',466,486,-168,-146,70,100,0);
-B('elec','pipe2',446,466,-140,-136,85,88,1);
-
-/* --- Azotea: cubo de escalera, pretil, tinaco y bajante --- */
-B('azotea','stair',380,440,-190,-150,10,60,0);   // cubo de escalera
-B('azotea','door',396,420,-176,-150,8,10,1);     // puerta de acceso
-B('azotea','slab',378,442,-194,-190,8,62,2);     // losa del cubo
-B('azotea','wall',0,460,-164,-150,0,6,0);        // pretil frente
-B('azotea','wall',0,460,-164,-150,194,200,1);    // pretil fondo
-B('azotea','wall',0,6,-164,-150,0,200,2);        // pretil izq.
-B('azotea','wall',454,460,-164,-150,0,200,3);    // pretil der.
-B('azotea','concrete',34,86,-158,-150,34,86,0);  // base de muretes del tinaco
-B('azotea','tank',40,80,-186,-158,40,80,1);      // tinaco 1,100 L
-B('azotea','tank',42,78,-190,-186,42,78,2);      // tapa del tinaco
-B('azotea','pipe',-12,-6,-150,0,10,16,0);        // bajante
-B('azotea','pipe',-12,-6,-150,-146,10,26,1);     // codo en azotea
-[-100,-50].forEach((y,k)=>B('azotea','pipe',-13,-5,y-4,y,9,17,2+k)); // uniones de la bajante
+/* --- Azotea: cubo de escalera (esquemático), tinaco y bajante --- */
+BM('azotea','stair',5.0,6.85,PR,3.5,8.0,9.5,0);
+BM('azotea','door',5.5,6.0,PR,PR+0.6,9.49,9.51,1);
+BM('azotea','concrete',0.5,1.5,PR,PR+0.17,8.5,9.5,0);
+BM('azotea','tank',0.6,1.4,PR+0.17,PR+1.27,8.6,9.4,1);
+BM('azotea','pipe',7.05,7.2,0,PT,10.3,10.45,0);    // bajante pluvial
 
 /* --- Marcadores de pendientes --- */
-[[100,-178,100],[300,-178,100],[420,-178,30]].forEach(([x,y,z],k)=>B('final','mark',x-6,x+6,y-6,y+6,z-6,z+6,k));
+[[1.0,2.9,1.5],[3.5,2.9,5.0],[6.0,2.9,9.0]].forEach(([x,h,z],k)=>BM('final','mark',x-0.15,x+0.15,h-0.15,h+0.15,z-0.15,z+0.15,k));
 
 /* ---------- Estados y animación ---------- */
-let currentHots=[];
 let idx=0, timer=null;
 
 function applyStates(p){
@@ -391,15 +354,15 @@ function applyStates(p){
 
 function renderHots(p){
   bld.querySelectorAll('[data-g=hot]').forEach(el=>el.remove());
-  currentHots=p.hots.map(h=>{
+  p.hots.forEach(h=>{
     const s=12;
-    const el=B('hot','dot',h.x-s,h.x+s,h.y-s,h.y+s,h.z-s,h.z+s,0);
+    const cx=h.xm*S, cy=-h.hm*S, cz=h.ym*S;
+    const el=B('hot','dot',cx-s,cx+s,cy-s,cy+s,cz-s,cz+s,0);
     el.dataset.s='on';
     el.addEventListener('click',e=>{
       e.stopPropagation();
       document.getElementById('hotinfo').innerHTML=`<small>${h.t}</small>${h.d}`;
     });
-    return el;
   });
 }
 
@@ -481,7 +444,7 @@ document.addEventListener('keydown',e=>{
 });
 
 // Estado inicial: edificio existente, luego arranca la demolición
-applyStates({on:["exLosa","exMuros"],fall:[]});
+applyStates({on:["exLosa","exMuros","exEsc"],fall:[]});
 setTimeout(()=>go(0),900);
 </script>
 </body>
