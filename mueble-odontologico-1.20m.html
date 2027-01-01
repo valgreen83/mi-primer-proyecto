@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mueble odontológico 1.20 m - utensilios y accesorios</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f5f6f7;color:#1d2328}
+header{background:#1d2328;color:#fff;padding:24px 32px}
+header h1{margin:0;font-size:24px;font-weight:600}
+header p{margin:6px 0 0;opacity:.75;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:24px}
+section{background:#fff;border-radius:10px;padding:20px 24px;margin-bottom:20px;box-shadow:0 1px 3px #0001}
+h2{font-size:18px;margin:0 0 12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+svg{width:100%;height:auto;background:#fafbfc;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e5e7ea;vertical-align:top}
+th{background:#f0f2f4;font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.note{font-size:13px;color:#555}
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin:0 4px 0 10px;border:1px solid #0003}
+input[type=range]{width:260px}
+footer{font-size:12px;color:#666;text-align:center;padding:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Mueble odontológico de 1.20 m · utensilios y accesorios</h1>
+<p>Propuesta para revisión de la clienta · Medidas en milímetros · Design Center Veracruz</p>
+</header>
+<main>
+
+<section>
+<h2>Resumen del mueble</h2>
+<table>
+<tr><th>Concepto</th><th>Especificación</th></tr>
+<tr><td>Ancho total</td><td>1200 mm</td></tr>
+<tr><td>Fondo del cuerpo</td><td>550 mm (cubierta a 600 mm)</td></tr>
+<tr><td>Altura total</td><td>900 mm (zócalo 100 mm + cuerpo 770 mm + cubierta 30 mm)</td></tr>
+<tr><td>Distribución</td><td>Lado izquierdo: 3 cajones · Lado derecho: puerta abatible con 2 entrepaños fijos</td></tr>
+<tr><td>Cuerpo</td><td>Melamina blanca 18 mm · respaldo HDF 6 mm · canto PVC 2 mm en cantos visibles</td></tr>
+<tr><td>Cubierta</td><td>Acero inoxidable 304 o cuarzo de 30 mm (a definir)</td></tr>
+</table>
+<p class="note">Medidas de la propuesta inicial. Se verifican contra el espacio real del consultorio antes de fabricar.</p>
+</section>
+
+<section>
+<h2>Vista explosionada (isométrica)</h2>
+<div class="row">
+<label>Separación de piezas: <input id="k" type="range" min="0" max="1.5" step="0.05" value="0.6"></label>
+<span id="kv" class="note"></span>
+</div>
+<svg id="iso" viewBox="0 0 800 600"></svg>
+<div id="legend" class="note" style="margin-top:8px"></div>
+</section>
+
+<section>
+<h2>Vista frontal acotada</h2>
+<svg id="front" viewBox="-120 -90 1440 1060"></svg>
+</section>
+
+<section>
+<h2>Lista de cortes (despiece)</h2>
+<table>
+<tr><th>Código</th><th>Pieza</th><th class="n">Cant.</th><th>Medida (mm)</th><th>Material</th></tr>
+<tr><td>P1</td><td>Laterales</td><td class="n">2</td><td>770 × 550 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P2</td><td>Base</td><td class="n">1</td><td>1164 × 550 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P3</td><td>Tapa superior</td><td class="n">1</td><td>1164 × 550 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P4</td><td>Divisor vertical</td><td class="n">1</td><td>734 × 550 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P5</td><td>Entrepaños fijos (lado derecho)</td><td class="n">2</td><td>573 × 532 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P6</td><td>Zócalo frontal (retranqueado 50 mm)</td><td class="n">1</td><td>1200 × 100 × 18</td><td>Melamina gris o acero</td></tr>
+<tr><td>P7</td><td>Respaldo</td><td class="n">1</td><td>1200 × 770 × 6</td><td>HDF blanco</td></tr>
+<tr><td>P8</td><td>Frentes de cajón</td><td class="n">3</td><td>598 × 190 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P9</td><td>Puerta abatible</td><td class="n">1</td><td>598 × 734 × 18</td><td>Melamina blanca 18 mm</td></tr>
+<tr><td>P10</td><td>Cubierta</td><td class="n">1</td><td>1200 × 600 × 30</td><td>Acero inoxidable 304 o cuarzo</td></tr>
+<tr><td>K1–K3</td><td>Caja de cajón (kit con guía)</td><td class="n">3</td><td>547 × 480 × 150 (altura interior)</td><td>Melamina blanca 18 mm o kit metálico</td></tr>
+</table>
+<p class="note">Los cortes incluyen cantos: canto PVC 2 mm en frentes, puerta, laterales y entrepaños visibles.</p>
+</section>
+
+<section>
+<h2>Accesorios y herrajes</h2>
+<table>
+<tr><th>Código</th><th>Accesorio</th><th class="n">Cant.</th><th>Notas</th></tr>
+<tr><td>A1</td><td>Guías telescópicas con cierre suave, 550 mm</td><td class="n">3 juegos</td><td>Capacidad mínima 35 kg por juego</td></tr>
+<tr><td>A2</td><td>Bisagras cazoleta 110° con cierre suave y placa base</td><td class="n">2</td><td>Para la puerta P9</td></tr>
+<tr><td>A3</td><td>Tirador de acero inoxidable 160 mm</td><td class="n">3</td><td>Para frentes P8</td></tr>
+<tr><td>A4</td><td>Tirador de acero inoxidable 192 mm</td><td class="n">1</td><td>Para la puerta P9</td></tr>
+<tr><td>A5</td><td>Cerradura con llave</td><td class="n">1</td><td>En la puerta, opcional en cajón superior</td></tr>
+<tr><td>A6</td><td>Charola organizadora de instrumental de acero inoxidable, 3 niveles, 547 × 450 mm</td><td class="n">3</td><td>Una por cajón (K1–K3)</td></tr>
+<tr><td>A7</td><td>Niveladores regulables</td><td class="n">4</td><td>Montados en el zócalo P6</td></tr>
+<tr><td>A8</td><td>Herrajes de unión (tornillo excéntrico y espiga 32 mm)</td><td class="n">Lote</td><td>Unión de laterales, base, tapa y divisor</td></tr>
+<tr><td>A9</td><td>Canto PVC 2 mm</td><td class="n">Lote</td><td>Cantos visibles de frentes, puerta, laterales y entrepaños</td></tr>
+<tr><td>A10</td><td>Cubierta con cantos redondeados y orificio para fregadero (opcional)</td><td class="n">1</td><td>Acero inoxidable 304 o cuarzo de 30 mm</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Puntos por confirmar con la clienta</h2>
+<ul class="note" style="font-size:14px;line-height:1.7">
+<li>Altura final del mostrador (900 mm propuestos) y si debe alinearse con otro mueble.</li>
+<li>Material y color de la cubierta: acero inoxidable o cuarzo.</li>
+<li>Número y tipo de cajones: si prefiere cajones más bajos para instrumental pequeño.</li>
+<li>Lado de apertura de la puerta (izquierdo o derecho).</li>
+<li>Instalación de contactos o iluminación interior.</li>
+</ul>
+</section>
+
+</main>
+<footer>Design Center Veracruz · Propuesta preliminar, sujeta a verificación en sitio antes de fabricar</footer>
+
+<script>
+const C={x:600,y:275,z:450};
+const P=[
+ {c:'P1',n:'Laterales',col:'#f4f4f1',boxes:[[0,18,0,550,100,870],[1182,1200,0,550,100,870]]},
+ {c:'P2',n:'Base',col:'#f4f4f1',boxes:[[18,1182,0,550,100,118]]},
+ {c:'P3',n:'Tapa superior',col:'#f4f4f1',boxes:[[18,1182,0,550,852,870]]},
+ {c:'P4',n:'Divisor',col:'#f4f4f1',boxes:[[591,609,0,550,118,852]]},
+ {c:'P5',n:'Entrepaños',col:'#e9e9e4',boxes:[[609,1182,0,532,330,348],[609,1182,0,532,600,618]]},
+ {c:'P6',n:'Zócalo',col:'#9aa3ab',boxes:[[0,1200,50,68,0,100]]},
+ {c:'P7',n:'Respaldo',col:'#e6e2d6',boxes:[[0,1200,544,550,100,870]]},
+ {c:'P8',n:'Frentes de cajón',col:'#dfe7ee',boxes:[[1,599,-18,0,130,320],[1,599,-18,0,330,520],[1,599,-18,0,530,720]]},
+ {c:'P9',n:'Puerta',col:'#dfe7ee',boxes:[[601,1199,-18,0,118,852]]},
+ {c:'P10',n:'Cubierta',col:'#9aa3ab',boxes:[[0,1200,0,600,870,900]]},
+ {c:'K',n:'Cajones (kit)',col:'#c9b28a',boxes:[[31,578,20,500,150,300],[31,578,20,500,350,500],[31,578,20,500,550,700]]}
+];
+
+function draw(){
+  const k=+document.getElementById('k').value;
+  document.getElementById('kv').textContent='Separación: '+Math.round(k*100)+'%';
+  const s=0.3, cs=Math.cos(Math.PI/6);
+  const pr=(x,y,z)=>[(x-y)*cs*s,((x+y)*0.5-z)*s];
+  const items=[];
+  P.forEach(p=>{
+    const bb=p.boxes.reduce((a,b)=>[Math.min(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.max(a[3],b[3]),Math.min(a[4],b[4]),Math.max(a[5],b[5])],[1e9,-1e9,1e9,-1e9,1e9,-1e9]);
+    const cp=[(bb[0]+bb[1])/2,(bb[2]+bb[3])/2,(bb[4]+bb[5])/2];
+    const o=[k*(cp[0]-C.x),k*(cp[1]-C.y),k*(cp[2]-C.z)];
+    p.boxes.forEach((b,i)=>{
+      const it={p,lab:i===0,x0:b[0]+o[0],x1:b[1]+o[0],y0:b[2]+o[1],y1:b[3]+o[1],z0:b[4]+o[2],z1:b[5]+o[2]};
+      it.key=(it.x0+it.x1+it.y0+it.y1+it.z0+it.z1)/2;
+      items.push(it);
+    });
+  });
+  items.sort((a,b)=>a.key-b.key);
+  let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  const f=pts=>pts.map(q=>pr(q[0],q[1],q[2]));
+  const shapes=items.map(it=>{
+    const top=f([[it.x0,it.y0,it.z1],[it.x1,it.y0,it.z1],[it.x1,it.y1,it.z1],[it.x0,it.y1,it.z1]]);
+    const rt=f([[it.x1,it.y0,it.z0],[it.x1,it.y1,it.z0],[it.x1,it.y1,it.z1],[it.x1,it.y0,it.z1]]);
+    const fr=f([[it.x0,it.y1,it.z0],[it.x1,it.y1,it.z0],[it.x1,it.y1,it.z1],[it.x0,it.y1,it.z1]]);
+    [top,rt,fr].forEach(poly=>poly.forEach(([x,y])=>{minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);}));
+    return {it,top,rt,fr};
+  });
+  const d=poly=>'M'+poly.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')+' Z';
+  let out='';
+  shapes.forEach(sh=>{
+    const col=sh.it.p.col, st='stroke="#3a4148" stroke-width="0.8" stroke-linejoin="round"';
+    out+=`<path d="${d(sh.top)}" fill="${col}" ${st}/>`;
+    out+=`<path d="${d(sh.rt)}" fill="rgba(0,0,0,.12)" ${st}/>`;
+    out+=`<path d="${d(sh.fr)}" fill="rgba(0,0,0,.24)" ${st}/>`;
+    if(sh.it.lab){
+      const cx=sh.top.reduce((a,p)=>a+p[0],0)/4, cy=sh.top.reduce((a,p)=>a+p[1],0)/4;
+      out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#111">${sh.it.p.c}</text>`;
+    }
+  });
+  const pad=30;
+  const svg=document.getElementById('iso');
+  svg.setAttribute('viewBox',`${(minx-pad).toFixed(1)} ${(miny-pad).toFixed(1)} ${(maxx-minx+2*pad).toFixed(1)} ${(maxy-miny+2*pad).toFixed(1)}`);
+  svg.innerHTML=out;
+}
+
+function dimH(x0,x1,y,t){
+  return `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#222" stroke-width="1.5"/>`+
+  `<line x1="${x0}" y1="${y-10}" x2="${x0}" y2="${y+10}" stroke="#222" stroke-width="1.5"/>`+
+  `<line x1="${x1}" y1="${y-10}" x2="${x1}" y2="${y+10}" stroke="#222" stroke-width="1.5"/>`+
+  `<text x="${(x0+x1)/2}" y="${y-8}" text-anchor="middle" font-size="26" fill="#222">${t}</text>`;
+}
+function dimV(xx,y0,y1,t){
+  return `<line x1="${xx}" y1="${y0}" x2="${xx}" y2="${y1}" stroke="#222" stroke-width="1.5"/>`+
+  `<line x1="${xx-10}" y1="${y0}" x2="${xx+10}" y2="${y0}" stroke="#222" stroke-width="1.5"/>`+
+  `<line x1="${xx-10}" y1="${y1}" x2="${xx+10}" y2="${y1}" stroke="#222" stroke-width="1.5"/>`+
+  `<text x="${xx-14}" y="${(y0+y1)/2+9}" text-anchor="end" font-size="26" fill="#222">${t}</text>`;
+}
+function front(){
+  const Y=z=>900-z;
+  const rect=(x0,x1,z0,z1,fill,txt)=>{
+    let s=`<rect x="${x0}" y="${Y(z1)}" width="${x1-x0}" height="${z1-z0}" fill="${fill}" stroke="#3a4148" stroke-width="2"/>`;
+    if(txt) s+=`<text x="${(x0+x1)/2}" y="${Y((z0+z1)/2)+9}" text-anchor="middle" font-size="24" fill="#222">${txt}</text>`;
+    return s;
+  };
+  let g='';
+  g+=rect(0,1200,100,870,'#ecebe7','');
+  g+=rect(0,1200,0,100,'#9aa3ab','P6 Zócalo');
+  g+=rect(1,599,130,320,'#dfe7ee','P8 · 598 × 190');
+  g+=rect(1,599,330,520,'#dfe7ee','P8 · 598 × 190');
+  g+=rect(1,599,530,720,'#dfe7ee','P8 · 598 × 190');
+  g+=rect(601,1199,118,852,'#dfe7ee','P9 Puerta · 598 × 734');
+  g+=rect(0,1200,870,900,'#9aa3ab','P10 Cubierta');
+  g+=dimH(0,1200,-40,'1200');
+  g+=dimV(-40,0,900,'900');
+  g+=dimV(1240,30,800,'770');
+  g+=dimV(-90,800,900,'100');
+  g+=dimH(601,1199,960,'598');
+  document.getElementById('front').innerHTML=g;
+}
+function legend(){
+  document.getElementById('legend').innerHTML=P.map(p=>`<span class="chip" style="background:${p.col}"></span>${p.c} ${p.n}`).join(' &nbsp; ');
+}
+document.getElementById('k').addEventListener('input',draw);
+legend(); draw(); front();
+</script>
+</body>
+</html>
