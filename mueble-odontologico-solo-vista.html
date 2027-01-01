@@ -34,6 +34,18 @@ input[type=range]{width:260px}
 <svg id="front" viewBox="-120 -90 1440 1060"></svg>
 </section>
 
+<section>
+<h2>Medidas de cada cajón (frente)</h2>
+<svg id="drawers" viewBox="-200 120 1000 760"></svg>
+<p class="note">Frentes de 598 mm de ancho y 190 mm de alto, separados 10 mm. Primer frente a 130 mm del piso interior.</p>
+</section>
+
+<section>
+<h2>Medidas de la caja de cada cajón (corte lateral)</h2>
+<svg id="sect" viewBox="-120 540 760 320"></svg>
+<p class="note">Caja interior de 547 × 480 × 150 mm. Queda 20 mm detrás del frente y 13 mm libres a cada lado para la guía.</p>
+</section>
+
 </main>
 
 <script>
@@ -133,8 +145,33 @@ function front(){
 function legend(){
   document.getElementById('legend').innerHTML=P.map(p=>`<span class="chip" style="background:${p.col}"></span>${p.c} ${p.n}`).join(' &nbsp; ');
 }
+function drawerDetail(){
+  const Y=z=>900-z;
+  let g='';
+  [[130,320],[330,520],[530,720]].forEach((r,i)=>{
+    g+=`<rect x="1" y="${Y(r[1])}" width="598" height="190" fill="#dfe7ee" stroke="#3a4148" stroke-width="2"/>`;
+    g+=`<text x="300" y="${Y((r[0]+r[1])/2)+9}" text-anchor="middle" font-size="26" fill="#222">Cajón ${i+1}: frente 598 × 190</text>`;
+    g+=dimV(640,Y(r[1]),Y(r[0]),'190');
+  });
+  g+=dimV(-40,Y(320),Y(330),'10');
+  g+=dimV(-40,Y(520),Y(530),'10');
+  g+=dimV(-120,Y(720),Y(130),'590');
+  g+=dimH(1,599,Y(130)+60,'598');
+  document.getElementById('drawers').innerHTML=g;
+
+  const S=[];
+  S.push(`<rect x="0" y="${Y(118)}" width="550" height="18" fill="#f4f4f1" stroke="#3a4148" stroke-width="1.5"/>`);
+  S.push(`<rect x="-18" y="${Y(320)}" width="18" height="190" fill="#dfe7ee" stroke="#3a4148" stroke-width="2"/>`);
+  S.push(`<rect x="20" y="${Y(300)}" width="480" height="150" fill="#c9b28a" stroke="#3a4148" stroke-width="2"/>`);
+  S.push(dimH(20,500,Y(150)+90,'480'));
+  S.push(dimV(540,Y(300),Y(150),'150'));
+  S.push(dimV(-50,Y(320),Y(130),'190'));
+  S.push(dimH(-18,0,560,'18'));
+  S.push(dimH(0,20,600,'20'));
+  document.getElementById('sect').innerHTML=S.join('');
+}
 document.getElementById('k').addEventListener('input',draw);
-legend(); draw(); front();
+legend(); draw(); front(); drawerDetail();
 </script>
 </body>
 </html>
